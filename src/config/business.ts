@@ -14,8 +14,8 @@ const WHATSAPP_CHANNEL = 'https://whatsapp.com/channel/0029Vb7ugol4o7qNw38yXB0a'
  *  Sources : profil Instagram @latelierzenith (« ZENITH | Boutique vêtements
  *  femme », bio, stories « Horaires », « Tailles », « Looks », « Avis »),
  *  page Facebook « Latelier Zénith », chaîne WhatsApp « Zenith »
- *  (« بيع جميع الملابس النسائية ») et l’épingle Google Maps (Témara, quartier
- *  Nahda). Numéro communiqué par le client : +212 6 51 15 57 50.
+ *  (« بيع جميع الملابس النسائية ») et l’épingle Google Maps (Témara
+ *  centre). Numéro communiqué par le client : +212 6 51 15 57 50.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const business: BusinessConfig = {
@@ -50,8 +50,8 @@ export const business: BusinessConfig = {
     orderUrl: INSTAGRAM_DM,
     orderLabel: 'Commander',
     address: {
-      // Rue non communiquée : quartier déduit de l’épingle Google Maps.
-      street: 'Quartier Nahda',
+      // Quartier confirmé par le client (rue non communiquée).
+      street: 'Centre-ville',
       city: 'Témara',
       country: 'Maroc',
     },

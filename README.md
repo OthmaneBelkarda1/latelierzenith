@@ -6,7 +6,7 @@ Site statique d'une seule page, simple et léger (React · TypeScript · Vite ·
 | | |
 |---|---|
 | Identité | Ivoire, lin et caramel, emblème « Z » sous l’étoile du zénith. Titres en Cormorant Garamond, interface en Manrope / Inter |
-| Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram) · cartes boutique (stories Instagram) · chaîne WhatsApp · adresse et réseaux |
+| Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram, Facebook) · cartes boutique (stories Instagram) · chaîne WhatsApp · adresse et réseaux |
 
 ---
 
@@ -30,7 +30,7 @@ src/
     types.ts           ← schéma de configuration (documenté)
   components/
     Hero.tsx                   haut de page : emblème, « L’Atelier Zénith », slogan, actions
-    ContactActions.tsx         « Enregistrer le contact » + Appeler / WhatsApp / Itinéraire / Instagram
+    ContactActions.tsx         « Enregistrer le contact » + Appeler / WhatsApp / Itinéraire / Instagram / Facebook
     ServicesSection.tsx        cartes boutique (DM ou story Instagram) + carte « Rejoindre la chaîne »
     LocationSection.tsx        adresse, itinéraire Google Maps, copier l'adresse, numéro et réseaux sociaux
     ShareModal.tsx · StickyContact.tsx
@@ -48,7 +48,7 @@ Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierz
 - **Téléphone** : +212 6 51 15 57 50, communiqué par le client. **WhatsApp** : même numéro (à confirmer avec la cliente).
 - **Commande en DM** : la bio Instagram dit « DM pour commander ». La carte « Commander en DM » ouvre directement la conversation Instagram (`https://ig.me/m/latelierzenith`, champ `contact.orderUrl`).
 - **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
-- **Adresse** : seule l’épingle Google Maps est connue (33.921895, -6.916661). « Quartier Nahda, Témara » est déduit de ces coordonnées (OpenStreetMap). **À faire valider par la cliente**, avec la rue exacte si elle le souhaite.
+- **Adresse** : Témara centre-ville, confirmé par le client. Rue non communiquée ; l’itinéraire utilise le lien Google Maps fourni.
 - **Logo** : aucun logo fourni. L’emblème « Z » (`src/components/ui/BrandMark.tsx`) sert d’avatar.
 - **Prix, horaires** : non affichés. Les cartes « Looks », « Guide des tailles », « Avis clientes » et « Horaires » renvoient aux stories à la une d’Instagram.
 - **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés.

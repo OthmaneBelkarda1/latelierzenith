@@ -15,7 +15,7 @@ interface Action {
 
 /**
  * Call and WhatsApp when configured (else the order link, e.g. Instagram DM);
- * then e-mail, website, directions and social links (max 4).
+ * then e-mail, website, directions and social links (max 5).
  */
 export const quickActions = (): Action[] => {
   const { contact, social } = business
@@ -34,19 +34,21 @@ export const quickActions = (): Action[] => {
     actions.push({ label: 'Itinéraire', href: directionsLink(business), icon: <MapPin size={17} strokeWidth={1.9} />, external: true, ariaLabel: 'Voir la boutique sur Google Maps' })
   for (const s of social)
     actions.push({ label: s.label, href: s.url, icon: <SocialIcon name={s.icon} size={17} />, external: true, ariaLabel: `Profil ${s.label}` })
-  return actions.slice(0, 4)
+  return actions.slice(0, 5)
 }
 
-const COLS = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4']
+const COLS = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5']
 
 /** "Save contact" button + quick actions. Shown in the hero, above the fold. */
 export default function ContactActions() {
   const actions = quickActions()
+  // Five tiles share a narrow phone width: tighter gap, padding and label.
+  const five = actions.length === 5
   return (
     <div id="contact-actions" className="rounded-[26px] bg-white/90 p-2.5 shadow-[0_20px_50px_-24px_rgba(83,56,42,0.4)] ring-1 ring-line backdrop-blur">
       <SaveContactButton />
 
-      <ul className={`mt-2.5 grid gap-2 ${COLS[actions.length - 1]}`}>
+      <ul className={`mt-2.5 grid ${five ? 'gap-1.5' : 'gap-2'} ${COLS[actions.length - 1]}`}>
         {actions.map((action) => (
           <li key={action.label}>
             <a
@@ -58,7 +60,7 @@ export default function ContactActions() {
               <span className="grid size-9 place-items-center rounded-full bg-white text-berry shadow-[0_4px_12px_-6px_rgba(123,85,57,0.5)] transition-transform group-hover:-translate-y-0.5">
                 {action.icon}
               </span>
-              <span className="text-[11px] font-semibold text-plum">{action.label}</span>
+              <span className={`font-semibold text-plum ${five ? 'text-[10.5px] tracking-[-0.01em] max-[359px]:text-[9.5px]' : 'text-[11px]'}`}>{action.label}</span>
             </a>
           </li>
         ))}
