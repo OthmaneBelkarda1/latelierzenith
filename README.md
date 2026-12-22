@@ -1,0 +1,120 @@
+# L’Atelier Zénith — Carte de visite digitale NFC (Popcard)
+
+Carte de visite NFC de **L’Atelier Zénith (ZENITH), boutique de vêtements femme à Témara**, construite sur la même base que les cartes Caftan Lati et Maître Larbi Lotfi.
+Site statique d'une seule page, simple et léger (React · TypeScript · Vite · Tailwind CSS 4 · Framer Motion), sans 3D, sans backend, prêt pour Vercel.
+
+| | |
+|---|---|
+| Identité | Ivoire, lin et caramel, emblème « Z » sous l’étoile du zénith. Titres en Cormorant Garamond, interface en Manrope / Inter |
+| Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram) · cartes boutique (stories Instagram) · chaîne WhatsApp · adresse et réseaux |
+
+---
+
+## 1. Développement
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # vérification des types + build de production dans dist/
+npm run preview      # sert dist/ en local (test sur téléphone via l'IP du réseau local)
+```
+
+Node ≥ 22.6 requis.
+
+### Structure
+
+```
+src/
+  config/
+    business.ts        ← TOUTES les données client (seul fichier à modifier)
+    types.ts           ← schéma de configuration (documenté)
+  components/
+    Hero.tsx                   haut de page : emblème, « L’Atelier Zénith », slogan, actions
+    ContactActions.tsx         « Enregistrer le contact » + Appeler / WhatsApp / Itinéraire / Instagram
+    ServicesSection.tsx        cartes boutique (DM ou story Instagram) + carte « Rejoindre la chaîne »
+    LocationSection.tsx        adresse, itinéraire Google Maps, copier l'adresse, numéro et réseaux sociaux
+    ShareModal.tsx · StickyContact.tsx
+  lib/vcard.ts                 générateur vCard 3.0 (photo incluse au build)
+  lib/cardPdf.ts               carte PDF 85,6 × 54 mm (recto), liens cliquables
+scripts/render-assets.mjs      régénère l'image de partage et l'icône
+```
+
+---
+
+## 2. Informations et choix du client
+
+Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierzenith/), page Facebook « Latelier Zénith », [chaîne WhatsApp « Zenith »](https://whatsapp.com/channel/0029Vb7ugol4o7qNw38yXB0a) et le [lien Google Maps](https://maps.app.goo.gl/cmgG6N9SVzJrxqX7A). Tout est dans `src/config/business.ts`.
+
+- **Téléphone** : +212 6 51 15 57 50, communiqué par le client. **WhatsApp** : même numéro (à confirmer avec la cliente).
+- **Commande en DM** : la bio Instagram dit « DM pour commander ». La carte « Commander en DM » ouvre directement la conversation Instagram (`https://ig.me/m/latelierzenith`, champ `contact.orderUrl`).
+- **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
+- **Adresse** : seule l’épingle Google Maps est connue (33.921895, -6.916661). « Quartier Nahda, Témara » est déduit de ces coordonnées (OpenStreetMap). **À faire valider par la cliente**, avec la rue exacte si elle le souhaite.
+- **Logo** : aucun logo fourni. L’emblème « Z » (`src/components/ui/BrandMark.tsx`) sert d’avatar.
+- **Prix, horaires** : non affichés. Les cartes « Looks », « Guide des tailles », « Avis clientes » et « Horaires » renvoient aux stories à la une d’Instagram.
+- **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés.
+
+---
+
+## 3. Personnalisation (white-label)
+
+Tout ce qui est propre au client est dans **`src/config/business.ts`**. Les composants ne contiennent aucune donnée client en dur.
+
+| Clé | Rôle |
+|---|---|
+| `company` | Nom, activité, slogan, ligne au-dessus du titre (`eyebrow`) |
+| `logo` | Fichiers `src` / `srcOnDark` optionnels. Sinon, logo typographique (sceau + wordmark Cormorant, ligne italique `overline` « L’Atelier ») |
+| `profile` | Civilité (optionnelle), prénom, nom, fonction, `photo` (avatar) et `photoJpeg` (photo de la vCard) |
+| `contact` | Tout est optionnel : téléphone (E.164 + affichage), 2e numéro (`phone2`), WhatsApp, lien de commande (`orderUrl` + `orderLabel`, ex. DM Instagram), e-mail, site, adresse, lien Google Maps (`mapsUrl`) |
+| `theme` | Palette : `background` (ivoire), `soft` (lin), `primary` (caramel : boutons, icônes), `primaryDark` (expresso), `rose` (camel, décor), `ink` (texte) |
+| `categories` | Cartes : titre, description, icône, lien (Instagram) ou message WhatsApp ; carte finale `cta` (lien `url`, ici la chaîne WhatsApp) |
+| `office` | Photo de la boutique (optionnelle, section adresse) |
+| `quote` | Message WhatsApp pré-rempli (utilisé seulement si un numéro WhatsApp est renseigné) |
+| `share` | `canonicalUrl` (optionnel), titre/texte de partage |
+| `social` | Instagram, Facebook, chaîne WhatsApp (+ `handle` imprimé sur la carte PDF). Ils apparaissent dans les actions rapides, la section adresse et la carte PDF |
+| `seo` | Titre et description de la page |
+| `popcard` | Mention « Powered by Popcard » |
+
+**Contraste :** `rose` (camel) est décoratif. Le texte d'accent utilise `primary` (caramel, contraste AA sur blanc).
+
+### Régénérer les images (couleurs, logo, photo)
+
+```bash
+npm run render:assets       # utilise Chrome installé
+```
+
+Produit `og-image.jpg` (aperçu de lien WhatsApp/Instagram) et `apple-touch-icon.png` dans `public/brand/`.
+Mettre aussi à jour `public/favicon.svg` si l'emblème ou les couleurs changent.
+
+---
+
+## 4. Déploiement sur Vercel
+
+1. Pousser le projet sur un dépôt Git (GitHub/GitLab/Bitbucket).
+2. vercel.com : **Add New → Project → Import**. Vite est détecté ; `vercel.json` définit déjà le build, le dossier de sortie, le cache et le type `text/vcard` de `/contact.vcf`.
+3. Déployer. Optionnel : **Settings → Domains** pour un domaine personnalisé, puis renseigner `share.canonicalUrl`.
+
+En ligne de commande : `npm i -g vercel && vercel --prod`.
+
+La vCard est générée au build depuis `business.ts` (`dist/contact.vcf`), avec les réseaux sociaux et l'adresse (et les numéros dès qu’ils sont ajoutés) : elle correspond toujours à la configuration.
+
+---
+
+## 5. Programmer la carte NFC
+
+1. Cartes NTAG213/215/216 (compatibles iPhone et Android).
+2. Application **NFC Tools** (iOS / Android).
+3. **Écrire → Ajouter un enregistrement → URL/URI** → saisir l'**URL de production finale** (`https://…`).
+4. Écrire, puis tester sur iPhone (lecture automatique dès l'iPhone XS, écran déverrouillé) et sur Android (NFC activé).
+5. Optionnel : **verrouiller** la puce (irréversible), seulement après validation de l'URL finale.
+
+Astuce : encoder une URL que vous maîtrisez dans la durée (domaine propre ou redirection) pour pouvoir changer la destination sans reprogrammer les cartes.
+
+Le QR code du site (verso de la carte et « Partager ») pointe vers la même URL, pour les téléphones sans NFC.
+
+---
+
+## 6. Choix techniques
+
+- **Simple et rapide** : pas de 3D ni de WebGL. Le site s'affiche immédiatement, même sur un téléphone d'entrée de gamme.
+- **Accessibilité** : `prefers-reduced-motion` respecté, toasts `aria-live`, modale de partage avec gestion du focus et Échap.
+- **vCard** : version 3.0 avec l’adresse et les profils Instagram, Facebook et WhatsApp, plus les numéros s’ils sont renseignés (photo JPEG si `profile.photoJpeg` est renseigné). Sur iOS, `/contact.vcf` ouvre la fiche native « Ajouter le contact » ; ailleurs, le fichier est téléchargé.
