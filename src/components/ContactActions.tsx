@@ -2,7 +2,7 @@ import { Globe, Mail, MapPin, Phone, ShoppingBag } from 'lucide-react'
 import type { ReactNode } from 'react'
 import business from '../config/business'
 import { directionsLink, hasLocation, mailLink, telLink, whatsappLink } from '../lib/links'
-import { SocialIcon, WhatsAppIcon } from './ui/icons'
+import { BRAND_COLORS, SocialIcon, WhatsAppIcon } from './ui/icons'
 import SaveContactButton from './SaveContactButton'
 
 interface Action {
@@ -11,6 +11,8 @@ interface Action {
   icon: ReactNode
   external?: boolean
   ariaLabel: string
+  /** Official app colour behind a white icon (WhatsApp, Instagram, Facebook). */
+  brand?: string
 }
 
 /**
@@ -23,7 +25,7 @@ export const quickActions = (): Action[] => {
   if (contact.phone)
     actions.push({ label: 'Appeler', href: telLink(contact.phone), icon: <Phone size={17} strokeWidth={1.9} />, ariaLabel: `Appeler le ${contact.phoneDisplay ?? contact.phone}` })
   if (contact.whatsapp)
-    actions.push({ label: 'WhatsApp', href: whatsappLink(contact.whatsapp), icon: <WhatsAppIcon size={18} />, external: true, ariaLabel: 'Écrire sur WhatsApp' })
+    actions.push({ label: 'WhatsApp', href: whatsappLink(contact.whatsapp), icon: <WhatsAppIcon size={19} />, external: true, ariaLabel: 'Écrire sur WhatsApp', brand: BRAND_COLORS.whatsapp })
   else if (contact.orderUrl)
     actions.push({ label: contact.orderLabel ?? 'Écrire', href: contact.orderUrl, icon: <ShoppingBag size={17} strokeWidth={1.9} />, external: true, ariaLabel: `${contact.orderLabel ?? 'Écrire'} par message` })
   if (contact.email)
@@ -33,7 +35,7 @@ export const quickActions = (): Action[] => {
   if (hasLocation(business))
     actions.push({ label: 'Itinéraire', href: directionsLink(business), icon: <MapPin size={17} strokeWidth={1.9} />, external: true, ariaLabel: 'Voir la boutique sur Google Maps' })
   for (const s of social)
-    actions.push({ label: s.label, href: s.url, icon: <SocialIcon name={s.icon} size={17} />, external: true, ariaLabel: `Profil ${s.label}` })
+    actions.push({ label: s.label, href: s.url, icon: <SocialIcon name={s.icon} size={18} />, external: true, ariaLabel: `Profil ${s.label}`, brand: BRAND_COLORS[s.icon] })
   return actions.slice(0, 5)
 }
 
@@ -57,7 +59,12 @@ export default function ContactActions() {
               {...(action.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="pressable group flex h-[70px] flex-col items-center justify-center gap-1.5 rounded-2xl bg-blush/70 hover:bg-blush"
             >
-              <span className="grid size-9 place-items-center rounded-full bg-white text-berry shadow-[0_4px_12px_-6px_rgba(123,85,57,0.5)] transition-transform group-hover:-translate-y-0.5">
+              <span
+                style={action.brand ? { background: action.brand } : undefined}
+                className={`grid size-9 place-items-center rounded-full transition-transform group-hover:-translate-y-0.5 ${
+                  action.brand ? 'text-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.35)]' : 'bg-white text-berry shadow-[0_4px_12px_-6px_rgba(123,85,57,0.5)]'
+                }`}
+              >
                 {action.icon}
               </span>
               <span className={`font-semibold text-plum ${five ? 'text-[10.5px] tracking-[-0.01em] max-[359px]:text-[9.5px]' : 'text-[11px]'}`}>{action.label}</span>

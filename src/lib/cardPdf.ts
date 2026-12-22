@@ -85,6 +85,19 @@ function drawMark(ctx: Ctx, x: number, y: number, size: number, alpha = 1) {
   ctx.restore()
 }
 
+/** Official app colours (WhatsApp, Facebook, Instagram gradient) for an 18 px disc at (x, cy). */
+function brandFill(ctx: Ctx, brand: string | undefined, x: number, cy: number) {
+  if (brand === 'whatsapp') return '#25D366'
+  if (brand === 'facebook') return '#1877F2'
+  if (brand !== 'instagram') return undefined
+  const g = ctx.createLinearGradient(x, cy + 9, x + 18, cy - 9)
+  g.addColorStop(0, '#fdcb52')
+  g.addColorStop(0.4, '#fd5949')
+  g.addColorStop(0.65, '#d6249f')
+  g.addColorStop(1, '#285aeb')
+  return g
+}
+
 function drawIcon(ctx: Ctx, d: string, cx: number, cy: number, size: number, color: string) {
   const k = size / 24
   ctx.save()
@@ -132,7 +145,7 @@ export interface CardLink {
  */
 function rows() {
   const { contact, social } = business
-  const out: { icon: string; text: string; uri: string }[] = []
+  const out: { icon: string; text: string; uri: string; brand?: string }[] = []
   if (contact.phone) out.push({ icon: ICONS.phone, text: contact.phoneDisplay ?? contact.phone, uri: `tel:${contact.phone}` })
   if (contact.phone2) out.push({ icon: ICONS.phone, text: contact.phone2Display ?? contact.phone2, uri: `tel:${contact.phone2}` })
   if (contact.email) out.push({ icon: ICONS.mail, text: contact.email, uri: `mailto:${contact.email}` })
@@ -141,7 +154,7 @@ function rows() {
   if (out.length < 3) {
     for (const s of social.slice(0, 4 - out.length)) {
       const icon = s.icon in ICONS ? ICONS[s.icon as keyof typeof ICONS] : ICONS.link
-      out.push({ icon, text: s.handle ?? s.label, uri: s.url })
+      out.push({ icon, text: s.handle ?? s.label, uri: s.url, brand: s.icon })
     }
   }
   if (out.length < 4 && contact.address && contact.mapsUrl)
@@ -150,7 +163,7 @@ function rows() {
 }
 
 /** Draws the card front into a 400×252 design space; returns link areas. */
-export function drawCardFront(ctx: Ctx): CardLink[] {
+export function drawCardFront(ctx: Ctx, logoImage?: CanvasImageSource & { width: number; height: number }): CardLink[] {
   const { theme, profile, logo, company } = business
 
   // Background — white with a soft pink glow top-left.
@@ -169,30 +182,38 @@ export function drawCardFront(ctx: Ctx): CardLink[] {
   ctx.roundRect(18, 11.3, W - 36, H - 22.6, 10)
   ctx.stroke()
 
-  // Large faint watermark seal, bottom right.
-  drawMark(ctx, W - 205, H - 197, 252, 0.06)
+  // Large faint watermark seal, bottom right (typographic logo only).
+  if (!logoImage) drawMark(ctx, W - 205, H - 197, 252, 0.06)
 
-  // Left: stacked logo (seal, honorific, name, role).
   const cx = 92
   const f = 22
   let y = 64
-  drawMark(ctx, cx - 28, y, 56)
-  y += 56 + 0.45 * f + 0.62 * f * 0.8
-  ctx.textBaseline = 'alphabetic'
-  ctx.textAlign = 'center'
-  const overline = logo.wordmark.overline ?? profile.honorific
-  if (overline) {
+  if (logoImage) {
+    // Left: the official logo, fitted in a 146 × 150 box, centred.
+    const k = Math.min(146 / logoImage.width, 150 / logoImage.height)
+    const w = logoImage.width * k
+    const h = logoImage.height * k
+    ctx.drawImage(logoImage, cx - w / 2, (H - h) / 2, w, h)
+  } else {
+    // Left: stacked logo (seal, honorific, name, role).
+    drawMark(ctx, cx - 28, y, 56)
+    y += 56 + 0.45 * f + 0.62 * f * 0.8
+    ctx.textBaseline = 'alphabetic'
+    ctx.textAlign = 'center'
+    const overline = logo.wordmark.overline ?? profile.honorific
+    if (overline) {
+      ctx.fillStyle = theme.primary
+      ctx.font = `italic 500 ${0.62 * f}px ${FONT_LOGO}`
+      ctx.fillText(overline, cx, y)
+      y += 0.12 * f + f * 0.85
+    }
+    ctx.fillStyle = theme.ink
+    fitText(ctx, logo.wordmark.primary, cx, y, 150, 600, f, FONT_LOGO)
+    y += 0.45 * f + 0.38 * f + 2
     ctx.fillStyle = theme.primary
-    ctx.font = `italic 500 ${0.62 * f}px ${FONT_LOGO}`
-    ctx.fillText(overline, cx, y)
-    y += 0.12 * f + f * 0.85
+    ctx.font = `600 ${0.38 * f}px ${FONT_UI}`
+    spacedText(ctx, logo.wordmark.secondary, cx, y, 0.45 * 0.38 * f)
   }
-  ctx.fillStyle = theme.ink
-  fitText(ctx, logo.wordmark.primary, cx, y, 150, 600, f, FONT_LOGO)
-  y += 0.45 * f + 0.38 * f + 2
-  ctx.fillStyle = theme.primary
-  ctx.font = `600 ${0.38 * f}px ${FONT_UI}`
-  spacedText(ctx, logo.wordmark.secondary, cx, y, 0.45 * 0.38 * f)
 
   // Divider.
   const div = ctx.createLinearGradient(0, 53, 0, 199)
@@ -227,7 +248,7 @@ export function drawCardFront(ctx: Ctx): CardLink[] {
   const links: CardLink[] = []
   list.forEach((row, i) => {
     const cy = y + i * rowH
-    ctx.fillStyle = gold(ctx, x0, cy - 9, x0 + 18, cy + 9)
+    ctx.fillStyle = brandFill(ctx, row.brand, x0, cy) ?? gold(ctx, x0, cy - 9, x0 + 18, cy + 9)
     ctx.beginPath()
     ctx.arc(x0 + 9, cy, 9, 0, Math.PI * 2)
     ctx.fill()
@@ -320,6 +341,20 @@ export function buildPdf(
   return out
 }
 
+/** The official logo (PNG twin of logo.src, for the widest canvas support), if configured. */
+async function loadLogo() {
+  const src = business.logo.src
+  if (!src) return undefined
+  const img = new Image()
+  img.src = src.replace(/\.webp$/, '.png')
+  try {
+    await img.decode()
+    return img
+  } catch {
+    return undefined
+  }
+}
+
 /** Renders the card and returns the PDF bytes. */
 export async function renderCardPdf(): Promise<Uint8Array> {
   await Promise.all([
@@ -333,7 +368,7 @@ export async function renderCardPdf(): Promise<Uint8Array> {
   canvas.height = Math.round(H * SCALE)
   const ctx = canvas.getContext('2d')!
   ctx.scale(canvas.width / W, canvas.height / H)
-  const links = drawCardFront(ctx)
+  const links = drawCardFront(ctx, await loadLogo())
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.93),
   )

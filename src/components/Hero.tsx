@@ -38,26 +38,34 @@ export default function Hero({ onShare }: { onShare: () => void }) {
           transition={{ duration: 0.8, ease: EASE }}
           className="mx-auto mt-5 flex max-w-[420px] flex-col items-center text-center lg:mt-8"
         >
-          {/* Emblem in a Moroccan arch with a gold → pink frame */}
-          <span className="rounded-t-full rounded-b-[22px] bg-[linear-gradient(160deg,var(--color-gold),var(--color-rose)_55%,var(--color-berry))] p-[2px] shadow-[0_16px_34px_-14px_rgba(123,85,57,0.6)]">
-            <span className="grid h-[108px] w-[88px] place-items-center overflow-hidden rounded-t-full rounded-b-[20px] bg-[linear-gradient(180deg,#fff,var(--color-blush))]">
-              {profile.photo ? (
-                <img src={profile.photo} alt="" width={88} height={108} className="h-full w-full object-cover" />
-              ) : (
-                <BrandMark className="mt-3 size-[60px]" />
-              )}
+          {logo.src ? (
+            <h1 className="w-[min(17.5rem,74vw)]">
+              <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} fetchPriority="high" className="h-auto w-full" />
+            </h1>
+          ) : (
+            <>
+            {/* Emblem in a Moroccan arch with a gold → caramel frame */}
+            <span className="rounded-t-full rounded-b-[22px] bg-[linear-gradient(160deg,var(--color-gold),var(--color-rose)_55%,var(--color-berry))] p-[2px] shadow-[0_16px_34px_-14px_rgba(123,85,57,0.6)]">
+              <span className="grid h-[108px] w-[88px] place-items-center overflow-hidden rounded-t-full rounded-b-[20px] bg-[linear-gradient(180deg,#fff,var(--color-blush))]">
+                {profile.photo ? (
+                  <img src={profile.photo} alt="" width={88} height={108} className="h-full w-full object-cover" />
+                ) : (
+                  <BrandMark className="mt-3 size-[60px]" />
+                )}
+              </span>
             </span>
-          </span>
 
-          <h1 className="mt-4">
-            {overline && <span className="block font-logo text-[24px] leading-none text-berry italic">{overline}</span>}
-            <span className="block bg-[linear-gradient(180deg,var(--color-plum)_35%,var(--color-berry))] bg-clip-text pb-1 font-logo text-[clamp(2.6rem,12.5vw,3.75rem)] leading-none font-semibold text-transparent">
-              {logo.wordmark.primary}
-            </span>
-            <span className="mt-1.5 block pl-[0.4em] font-display text-[11.5px] font-bold tracking-[0.4em] text-berry">
-              {logo.wordmark.secondary}
-            </span>
-          </h1>
+            <h1 className="mt-4">
+              {overline && <span className="block font-logo text-[24px] leading-none text-berry italic">{overline}</span>}
+              <span className="block bg-[linear-gradient(180deg,var(--color-plum)_35%,var(--color-berry))] bg-clip-text pb-1 font-logo text-[clamp(2.6rem,12.5vw,3.75rem)] leading-none font-semibold text-transparent">
+                {logo.wordmark.primary}
+              </span>
+              <span className="mt-1.5 block pl-[0.4em] font-display text-[11.5px] font-bold tracking-[0.4em] text-berry">
+                {logo.wordmark.secondary}
+              </span>
+            </h1>
+            </>
+          )}
           <span aria-hidden className="ornament mt-3">
             <span className="size-1.5 rotate-45 bg-gold" />
           </span>

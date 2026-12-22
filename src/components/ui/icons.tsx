@@ -2,6 +2,13 @@ import type { SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number }
 
+/** Official colours of the social apps, used behind their icons (white glyph). */
+export const BRAND_COLORS: Record<string, string> = {
+  whatsapp: '#25D366',
+  facebook: '#1877F2',
+  instagram: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)',
+}
+
 export function WhatsAppIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden {...props}>

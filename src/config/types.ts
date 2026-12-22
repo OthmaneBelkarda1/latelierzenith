@@ -44,6 +44,9 @@ export interface LogoConfig {
   src?: string
   /** Version of the logo for dark backgrounds, if different. */
   srcOnDark?: string
+  /** Intrinsic size of `src` in px (reserves the space, no layout shift). */
+  width?: number
+  height?: number
   /** Text alternative. */
   alt: string
   /**

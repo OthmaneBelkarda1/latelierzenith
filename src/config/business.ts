@@ -27,18 +27,20 @@ export const business: BusinessConfig = {
   },
 
   logo: {
-    // Drop an official logo in /public/brand/ and set its path here, e.g.:
-    // src: '/brand/logo.svg',
-    // srcOnDark: '/brand/logo-white.svg',
-    alt: 'L’Atelier Zénith, boutique de vêtements femme',
-    wordmark: { overline: 'L’Atelier', primary: 'Zénith', secondary: 'MODE FEMME' },
+    // Logo officiel, détouré depuis la photo de l’enseigne (source-photos/logo-photo.png).
+    // logo.png sert à la carte PDF et à l’image de partage.
+    src: '/brand/logo.webp',
+    width: 900,
+    height: 788,
+    alt: 'L’Atelier Zenith, mode & life style',
+    wordmark: { overline: 'L’Atelier', primary: 'Zénith', secondary: 'MODE & LIFE STYLE' },
   },
 
   profile: {
     firstName: 'L’Atelier',
     lastName: 'Zénith',
     role: 'Boutique de vêtements femme',
-    // Pas de logo ni de photo fournis : l’emblème Z (BrandMark) sert d’avatar.
+    // Pas de photo : le logo officiel sert d’avatar.
   },
 
   contact: {

@@ -46,8 +46,12 @@ const portrait =
 const overline = business.logo.wordmark.overline ?? business.profile.honorific
 // Bottom pill: phone number, else the first social handle (e.g. @latelierzenith).
 const pill = business.contact.phoneDisplay ?? business.social[0]?.handle ?? business.social[0]?.label ?? ''
-// The emblem without its rounded background square.
-const bigMark = mark.replace(/<rect[^>]*\/>/, '').replace('<svg ', '<svg width="300" height="300" ')
+// The official logo (PNG twin of logo.src) when there is one, else the emblem without its square.
+const logoFile = business.logo.src && path.join(root, 'public', business.logo.src.replace(/^\//, '').replace(/\.webp$/, '.png'))
+const bigMark =
+  logoFile && fs.existsSync(logoFile)
+    ? `<img src="data:image/png;base64,${fs.readFileSync(logoFile).toString('base64')}" style="width:300px;height:auto"/>`
+    : mark.replace(/<rect[^>]*\/>/, '').replace('<svg ', '<svg width="300" height="300" ')
 
 // 1. Open Graph image (link previews): name on the left, emblem or portrait on the right.
 await page.setViewportSize({ width: 1200, height: 630 })

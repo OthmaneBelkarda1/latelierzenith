@@ -3,7 +3,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { MessageCircle, Phone } from 'lucide-react'
 import business from '../config/business'
 import { linkPlatform, messageLink, telLink } from '../lib/links'
-import { SocialIcon, WhatsAppIcon } from './ui/icons'
+import { BRAND_COLORS, SocialIcon, WhatsAppIcon } from './ui/icons'
 
 /**
  * Discreet floating contact pill (mobile-first). Appears once the hero actions
@@ -89,6 +89,7 @@ export default function StickyContact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label} sur ${platform}`}
+              style={{ background: platform === 'WhatsApp' ? '#25D366' : platform === 'Instagram' ? BRAND_COLORS.instagram : undefined }}
               className="pressable flex h-11 items-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] pr-4 pl-3 max-[359px]:pr-3 text-[13.5px] font-semibold text-white"
             >
               {icon}

@@ -5,7 +5,7 @@ Site statique d'une seule page, simple et léger (React · TypeScript · Vite ·
 
 | | |
 |---|---|
-| Identité | Ivoire, lin et caramel, emblème « Z » sous l’étoile du zénith. Titres en Cormorant Garamond, interface en Manrope / Inter |
+| Identité | Logo officiel « L’Atelier Zenith — Mode & Life Style », ivoire, lin et caramel ; boutons WhatsApp / Instagram / Facebook aux couleurs officielles. Titres en Cormorant Garamond, interface en Manrope / Inter |
 | Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram, Facebook) · cartes boutique (stories Instagram) · chaîne WhatsApp · adresse et réseaux |
 
 ---
@@ -49,7 +49,8 @@ Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierz
 - **Commande en DM** : la bio Instagram dit « DM pour commander ». La carte « Commander en DM » ouvre directement la conversation Instagram (`https://ig.me/m/latelierzenith`, champ `contact.orderUrl`).
 - **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
 - **Adresse** : Témara centre-ville, confirmé par le client. Rue non communiquée ; l’itinéraire utilise le lien Google Maps fourni.
-- **Logo** : aucun logo fourni. L’emblème « Z » (`src/components/ui/BrandMark.tsx`) sert d’avatar.
+- **Logo** : logo officiel, détouré depuis la photo de l’enseigne envoyée par le client (`source-photos/logo-photo.png`, non publié). Fichiers : `public/brand/logo.webp` (page) et `logo.png` (carte PDF, image de partage). Le favicon reprend le « Z » étoilé du logo. Pour un rendu encore plus net, demander le fichier original (PDF, AI, SVG ou PNG haute définition) et remplacer ces fichiers.
+- **Couleurs des réseaux** : les boutons WhatsApp, Instagram et Facebook gardent les couleurs officielles des applications (`BRAND_COLORS` dans `src/components/ui/icons.tsx`).
 - **Prix, horaires** : non affichés. Les cartes « Looks », « Guide des tailles », « Avis clientes » et « Horaires » renvoient aux stories à la une d’Instagram.
 - **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés.
 

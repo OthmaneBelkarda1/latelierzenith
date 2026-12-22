@@ -1,7 +1,7 @@
 import { Copy, MapPin, Navigation, Phone } from 'lucide-react'
 import business from '../config/business'
 import { directionsLink, fullAddress, hasLocation, telLink } from '../lib/links'
-import { SocialIcon } from './ui/icons'
+import { BRAND_COLORS, SocialIcon } from './ui/icons'
 import { useToast } from '../hooks/useToast'
 import Reveal from './ui/Reveal'
 
@@ -21,7 +21,19 @@ function Location() {
   // Phone numbers first, then the social profiles.
   const chips = [
     ...phones.map((p) => ({ key: p.tel, href: telLink(p.tel), label: p.display, icon: <Phone size={13} strokeWidth={2.2} className="text-berry" />, external: false })),
-    ...social.map((s) => ({ key: s.url, href: s.url, label: s.handle ?? s.label, icon: <span className="text-berry"><SocialIcon name={s.icon} size={14} /></span>, external: true })),
+    ...social.map((s) => ({
+      key: s.url,
+      href: s.url,
+      label: s.handle ?? s.label,
+      icon: BRAND_COLORS[s.icon] ? (
+        <span style={{ background: BRAND_COLORS[s.icon] }} className="-ml-1 grid size-6 place-items-center rounded-full text-white">
+          <SocialIcon name={s.icon} size={13} />
+        </span>
+      ) : (
+        <span className="text-berry"><SocialIcon name={s.icon} size={14} /></span>
+      ),
+      external: true,
+    })),
   ]
 
   const copy = async () => {
