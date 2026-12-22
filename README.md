@@ -50,6 +50,7 @@ Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierz
 - **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
 - **Adresse** : Témara centre-ville, confirmé par le client. Rue non communiquée ; l’itinéraire utilise le lien Google Maps fourni.
 - **Logo** : logo officiel, détouré depuis la photo de l’enseigne (`source-photos/logo-photo.png`, non publié) et recoloré dans l’or de la version noir & or fournie par le client (`source-photos/logo-noir-or.png`). Fichiers : `public/brand/logo.webp` (page) et `logo.png` (carte PDF, image de partage). Le favicon reprend le « Z » étoilé du logo. Pour un rendu encore plus net, demander le fichier original (PDF, AI, SVG ou PNG haute définition) et remplacer ces fichiers.
+- **Photo de la boutique** : façade envoyée par le client (`source-photos/boutique-facade.jpg`, non publiée), affichée dans la section adresse depuis `public/images/boutique.webp` (champ `office`).
 - **Couleurs des réseaux** : les boutons WhatsApp, Instagram et Facebook gardent les couleurs officielles des applications (`BRAND_COLORS` dans `src/components/ui/icons.tsx`).
 - **Prix, horaires** : non affichés. Les cartes « Looks », « Guide des tailles », « Avis clientes » et « Horaires » renvoient aux stories à la une d’Instagram.
 - **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés.

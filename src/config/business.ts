@@ -128,6 +128,14 @@ export const business: BusinessConfig = {
     },
   },
 
+  // Façade de la boutique (photo envoyée par le client, source-photos/boutique-facade.jpg).
+  office: {
+    src: '/images/boutique.webp',
+    alt: 'Façade de la boutique Zenith à Témara, vitrines éclairées',
+    width: 1200,
+    height: 900,
+  },
+
   quote: {
     cta: 'Commander',
     whatsappMessage: 'Bonjour L’Atelier Zénith, je souhaite commander un article.',
