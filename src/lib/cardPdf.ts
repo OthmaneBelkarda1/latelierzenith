@@ -2,7 +2,7 @@ import business from '../config/business'
 import { MARK_COLORS, MARK_FILLS, MARK_STROKES } from '../components/ui/BrandMark'
 
 /**
- * Printable PDF of the business card front (white card, caramel and sand).
+ * Printable PDF of the business card front, in the site palette (black and gold).
  *
  * The card is drawn with Canvas 2D in a 400×252 design space (same geometry as
  * the on-screen card), rendered at ~650 dpi, and wrapped in a minimal,
@@ -57,7 +57,7 @@ function fitText(ctx: Ctx, text: string, x: number, y: number, maxWidth: number,
   ctx.fillText(text, x, y)
 }
 
-/** Brand gradient (caramel → camel) in the card's coordinate space. */
+/** Brand gradient (gold) in the card's coordinate space. */
 function gold(ctx: Ctx, x0: number, y0: number, x1: number, y1: number, tone: 'light' | 'color' = 'color') {
   const g = ctx.createLinearGradient(x0, y0, x1, y1)
   g.addColorStop(0, MARK_COLORS[tone].from)
@@ -166,16 +166,16 @@ function rows() {
 export function drawCardFront(ctx: Ctx, logoImage?: CanvasImageSource & { width: number; height: number }): CardLink[] {
   const { theme, profile, logo, company } = business
 
-  // Background — white with a soft pink glow top-left.
-  ctx.fillStyle = '#ffffff'
+  // Background — theme background with a soft glow top-left.
+  ctx.fillStyle = theme.background
   ctx.fillRect(0, 0, W, H)
   const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 320)
   glow.addColorStop(0, theme.soft)
-  glow.addColorStop(0.6, 'rgba(255,255,255,0)')
+  glow.addColorStop(0.6, 'rgba(0,0,0,0)')
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, W, H)
 
-  // Fine sand frame.
+  // Fine frame.
   ctx.strokeStyle = theme.rose
   ctx.lineWidth = 0.8
   ctx.beginPath()
@@ -217,9 +217,9 @@ export function drawCardFront(ctx: Ctx, logoImage?: CanvasImageSource & { width:
 
   // Divider.
   const div = ctx.createLinearGradient(0, 53, 0, 199)
-  div.addColorStop(0, 'rgba(217,185,155,0)')
-  div.addColorStop(0.5, theme.rose)
-  div.addColorStop(1, 'rgba(217,185,155,0)')
+  div.addColorStop(0, 'rgba(154,135,51,0)')
+  div.addColorStop(0.5, theme.primaryDark)
+  div.addColorStop(1, 'rgba(154,135,51,0)')
   ctx.fillStyle = div
   ctx.fillRect(184, 53, 0.8, 146)
 
@@ -252,7 +252,7 @@ export function drawCardFront(ctx: Ctx, logoImage?: CanvasImageSource & { width:
     ctx.beginPath()
     ctx.arc(x0 + 9, cy, 9, 0, Math.PI * 2)
     ctx.fill()
-    drawIcon(ctx, row.icon, x0 + 9, cy, 10.5, '#ffffff')
+    drawIcon(ctx, row.icon, x0 + 9, cy, 10.5, row.brand ? '#ffffff' : (theme.onPrimary ?? '#ffffff'))
     ctx.fillStyle = theme.ink
     fitText(ctx, row.text, x0 + 26, cy + 3.9, maxX - x0 - 26, 500, 11.2, FONT_TEXT)
     links.push({ rect: [x0, cy - 11, maxX - x0, 22], uri: row.uri })

@@ -45,7 +45,7 @@ export default function SaveContactButton({ label = 'Enregistrer le contact', cl
         await saveContact()
         toast('Fiche contact téléchargée')
       }}
-      className={`pressable flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] font-display text-[15px] font-semibold text-white shadow-[0_12px_28px_-12px_rgba(123,85,57,0.7)] hover:brightness-110 ${className}`}
+      className={`pressable flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] font-display text-[15px] font-semibold text-on-primary shadow-[0_12px_28px_-12px_rgba(154,135,51,0.7)] hover:brightness-110 ${className}`}
     >
       <UserPlus size={18} strokeWidth={2} />
       {label}

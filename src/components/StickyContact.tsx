@@ -74,7 +74,7 @@ export default function StickyContact() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50"
         >
-          <div className="flex items-center gap-1 rounded-full bg-white/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(83,56,42,0.45)] ring-1 ring-line backdrop-blur-xl">
+          <div className="flex items-center gap-1 rounded-full bg-surface/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.8)] ring-1 ring-line backdrop-blur-xl">
             {contact.phone && (
               <a
                 href={telLink(contact.phone)}

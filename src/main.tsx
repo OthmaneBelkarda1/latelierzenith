@@ -16,6 +16,12 @@ function applyTheme() {
   root.setProperty('--color-berry-dark', t.primaryDark)
   root.setProperty('--color-rose', t.rose)
   root.setProperty('--color-plum', t.ink)
+  if (t.surface) root.setProperty('--color-surface', t.surface)
+  if (t.onPrimary) root.setProperty('--color-on-primary', t.onPrimary)
+  if (t.muted) root.setProperty('--color-muted', t.muted)
+  if (t.line) root.setProperty('--color-line', t.line)
+  if (t.gold) root.setProperty('--color-gold', t.gold)
+  if (t.scheme) root.setProperty('color-scheme', t.scheme)
 }
 applyTheme()
 

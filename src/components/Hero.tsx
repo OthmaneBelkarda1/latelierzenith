@@ -15,8 +15,8 @@ export default function Hero({ onShare }: { onShare: () => void }) {
       {/* Decor: faint star pattern fading out, two soft sand glows */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="star-pattern absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
-        <div className="absolute -top-24 -left-24 size-72 rounded-full bg-rose/35 blur-3xl" />
-        <div className="absolute top-32 -right-28 size-64 rounded-full bg-gold/20 blur-3xl" />
+        <div className="absolute -top-24 -left-24 size-72 rounded-full bg-rose/15 blur-3xl" />
+        <div className="absolute top-32 -right-28 size-64 rounded-full bg-gold/10 blur-3xl" />
       </div>
 
       <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-9 lg:pb-14">
@@ -26,7 +26,7 @@ export default function Hero({ onShare }: { onShare: () => void }) {
             type="button"
             onClick={onShare}
             aria-label="Partager la carte"
-            className="pressable grid size-10 place-items-center rounded-full bg-white text-berry shadow-[0_6px_18px_-8px_rgba(123,85,57,0.45)] ring-1 ring-line hover:ring-rose"
+            className="pressable grid size-10 place-items-center rounded-full bg-surface text-berry shadow-[0_6px_18px_-8px_rgba(0,0,0,0.7)] ring-1 ring-line hover:ring-rose"
           >
             <Share2 size={17} strokeWidth={1.9} />
           </button>
@@ -45,8 +45,8 @@ export default function Hero({ onShare }: { onShare: () => void }) {
           ) : (
             <>
             {/* Emblem in a Moroccan arch with a gold → caramel frame */}
-            <span className="rounded-t-full rounded-b-[22px] bg-[linear-gradient(160deg,var(--color-gold),var(--color-rose)_55%,var(--color-berry))] p-[2px] shadow-[0_16px_34px_-14px_rgba(123,85,57,0.6)]">
-              <span className="grid h-[108px] w-[88px] place-items-center overflow-hidden rounded-t-full rounded-b-[20px] bg-[linear-gradient(180deg,#fff,var(--color-blush))]">
+            <span className="rounded-t-full rounded-b-[22px] bg-[linear-gradient(160deg,var(--color-gold),var(--color-rose)_55%,var(--color-berry))] p-[2px] shadow-[0_16px_34px_-14px_rgba(154,135,51,0.6)]">
+              <span className="grid h-[108px] w-[88px] place-items-center overflow-hidden rounded-t-full rounded-b-[20px] bg-[linear-gradient(180deg,var(--color-surface),var(--color-blush))]">
                 {profile.photo ? (
                   <img src={profile.photo} alt="" width={88} height={108} className="h-full w-full object-cover" />
                 ) : (

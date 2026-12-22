@@ -26,7 +26,7 @@ export interface BrandTheme {
   background: string
   /** Soft tinted background for sections, tiles and icon circles. */
   soft: string
-  /** Main colour: buttons, icons, accent text (must keep AA contrast on white). */
+  /** Main colour: buttons, icons, accent text (must keep AA contrast on the background). */
   primary: string
   /** Darker shade of `primary`, for hover and gradients. */
   primaryDark: string
@@ -34,6 +34,18 @@ export interface BrandTheme {
   rose: string
   /** Text colour for titles and body copy. */
   ink: string
+  /** Optional: card and button surfaces (default white, for light themes). */
+  surface?: string
+  /** Optional: text and icons on `primary` buttons (default white). */
+  onPrimary?: string
+  /** Optional: secondary text colour. */
+  muted?: string
+  /** Optional: hairlines and card borders. */
+  line?: string
+  /** Optional: ornament colour (dividers, diamonds). */
+  gold?: string
+  /** Optional: `dark` for a dark background (browser UI, form controls). */
+  scheme?: 'light' | 'dark'
 }
 
 export interface LogoConfig {

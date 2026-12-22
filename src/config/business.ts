@@ -61,14 +61,20 @@ export const business: BusinessConfig = {
     mapsUrl: 'https://maps.app.goo.gl/cmgG6N9SVzJrxqX7A',
   },
 
-  // Ivoire, lin et caramel : sobre, chic et chaleureux.
+  // Noir & or, comme le logo de l’enseigne (or du logo : #9A8733).
   theme: {
-    background: '#FBF8F4',
-    soft: '#F2EBE2',
-    primary: '#7B5539',
-    primaryDark: '#53382A',
-    rose: '#D9B99B',
-    ink: '#231C18',
+    background: '#08080A',
+    soft: '#17150F',
+    primary: '#B8A24A',
+    primaryDark: '#9A8733',
+    rose: '#D4C27A',
+    ink: '#F2ECDA',
+    surface: '#111010',
+    onPrimary: '#0A0A0A',
+    muted: '#A49C86',
+    line: '#2B2717',
+    gold: '#9A8733',
+    scheme: 'dark',
   },
 
   // Cartes tirées de la bio et des stories à la une d’Instagram. Pas de prix affichés.

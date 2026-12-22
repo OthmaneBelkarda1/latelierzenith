@@ -5,7 +5,7 @@ Site statique d'une seule page, simple et léger (React · TypeScript · Vite ·
 
 | | |
 |---|---|
-| Identité | Logo officiel « L’Atelier Zenith — Mode & Life Style », ivoire, lin et caramel ; boutons WhatsApp / Instagram / Facebook aux couleurs officielles. Titres en Cormorant Garamond, interface en Manrope / Inter |
+| Identité | Noir & or, comme le logo officiel « L’Atelier Zenith — Mode & Life Style » (or #9A8733) ; boutons WhatsApp / Instagram / Facebook aux couleurs officielles. Titres en Cormorant Garamond, interface en Manrope / Inter |
 | Contenu | Emblème + nom + actions (Enregistrer le contact, Appeler, WhatsApp, Itinéraire, Instagram, Facebook) · cartes boutique (stories Instagram) · chaîne WhatsApp · adresse et réseaux |
 
 ---
@@ -49,7 +49,7 @@ Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierz
 - **Commande en DM** : la bio Instagram dit « DM pour commander ». La carte « Commander en DM » ouvre directement la conversation Instagram (`https://ig.me/m/latelierzenith`, champ `contact.orderUrl`).
 - **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
 - **Adresse** : Témara centre-ville, confirmé par le client. Rue non communiquée ; l’itinéraire utilise le lien Google Maps fourni.
-- **Logo** : logo officiel, détouré depuis la photo de l’enseigne envoyée par le client (`source-photos/logo-photo.png`, non publié). Fichiers : `public/brand/logo.webp` (page) et `logo.png` (carte PDF, image de partage). Le favicon reprend le « Z » étoilé du logo. Pour un rendu encore plus net, demander le fichier original (PDF, AI, SVG ou PNG haute définition) et remplacer ces fichiers.
+- **Logo** : logo officiel, détouré depuis la photo de l’enseigne (`source-photos/logo-photo.png`, non publié) et recoloré dans l’or de la version noir & or fournie par le client (`source-photos/logo-noir-or.png`). Fichiers : `public/brand/logo.webp` (page) et `logo.png` (carte PDF, image de partage). Le favicon reprend le « Z » étoilé du logo. Pour un rendu encore plus net, demander le fichier original (PDF, AI, SVG ou PNG haute définition) et remplacer ces fichiers.
 - **Couleurs des réseaux** : les boutons WhatsApp, Instagram et Facebook gardent les couleurs officielles des applications (`BRAND_COLORS` dans `src/components/ui/icons.tsx`).
 - **Prix, horaires** : non affichés. Les cartes « Looks », « Guide des tailles », « Avis clientes » et « Horaires » renvoient aux stories à la une d’Instagram.
 - **E-mail, site web** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés.
@@ -66,7 +66,7 @@ Tout ce qui est propre au client est dans **`src/config/business.ts`**. Les comp
 | `logo` | Fichiers `src` / `srcOnDark` optionnels. Sinon, logo typographique (sceau + wordmark Cormorant, ligne italique `overline` « L’Atelier ») |
 | `profile` | Civilité (optionnelle), prénom, nom, fonction, `photo` (avatar) et `photoJpeg` (photo de la vCard) |
 | `contact` | Tout est optionnel : téléphone (E.164 + affichage), 2e numéro (`phone2`), WhatsApp, lien de commande (`orderUrl` + `orderLabel`, ex. DM Instagram), e-mail, site, adresse, lien Google Maps (`mapsUrl`) |
-| `theme` | Palette : `background` (ivoire), `soft` (lin), `primary` (caramel : boutons, icônes), `primaryDark` (expresso), `rose` (camel, décor), `ink` (texte) |
+| `theme` | Palette : `background` (noir), `soft` (noir chaud), `primary` (or clair : boutons, icônes), `primaryDark` (or du logo), `rose` (or pâle, décor), `ink` (texte ivoire), et en option `surface` (cartes), `onPrimary` (texte sur boutons or), `muted`, `line`, `gold`, `scheme: 'dark'` |
 | `categories` | Cartes : titre, description, icône, lien (Instagram) ou message WhatsApp ; carte finale `cta` (lien `url`, ici la chaîne WhatsApp) |
 | `office` | Photo de la boutique (optionnelle, section adresse) |
 | `quote` | Message WhatsApp pré-rempli (utilisé seulement si un numéro WhatsApp est renseigné) |
@@ -75,7 +75,7 @@ Tout ce qui est propre au client est dans **`src/config/business.ts`**. Les comp
 | `seo` | Titre et description de la page |
 | `popcard` | Mention « Powered by Popcard » |
 
-**Contraste :** `rose` (camel) est décoratif. Le texte d'accent utilise `primary` (caramel, contraste AA sur blanc).
+**Contraste :** `rose` est décoratif. Le texte d'accent utilise `primary` (or clair, contraste AA sur noir) ; les boutons or ont un texte noir (`onPrimary`). Le QR code reste noir sur blanc pour être lu par tous les téléphones.
 
 ### Régénérer les images (couleurs, logo, photo)
 

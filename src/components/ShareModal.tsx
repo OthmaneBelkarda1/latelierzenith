@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { Check, Copy, FileDown, LoaderCircle, Share2, X } from 'lucide-react'
-import business from '../config/business'
 import { useShare } from '../hooks/useShare'
 import { useQrCode } from '../hooks/useQrCode'
 import { useToast } from '../hooks/useToast'
@@ -9,7 +8,8 @@ import { EASE } from './ui/Reveal'
 
 export function QrBlock({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const { url } = useShare()
-  const qr = useQrCode(url, business.theme.ink)
+  // Dark modules on the white tile, whatever the theme, so every camera reads it.
+  const qr = useQrCode(url, '#0A0A0A')
   return (
     <figure className="flex flex-col items-center">
       <div
@@ -46,12 +46,12 @@ export function ShareButtons({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     }
   }
   const base = 'pressable flex h-13 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-3 text-[14px] font-medium'
-  const secondary = tone === 'light' ? 'border border-line text-plum hover:border-rose bg-white' : 'border border-white/20 text-white hover:border-white/50'
+  const secondary = tone === 'light' ? 'border border-line text-plum hover:border-rose bg-surface' : 'border border-white/20 text-white hover:border-white/50'
   return (
     <div className="grid gap-2.5">
       {canNativeShare && (
-        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] shadow-[0_12px_28px_-14px_rgba(123,85,57,0.7)] hover:brightness-110 font-display font-semibold text-white`}>
-          <Share2 size={17} strokeWidth={1.9} className="text-white" />
+        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] shadow-[0_12px_28px_-14px_rgba(154,135,51,0.6)] hover:brightness-110 font-display font-semibold text-on-primary`}>
+          <Share2 size={17} strokeWidth={1.9} className="text-on-primary" />
           Partager la carte
         </button>
       )}
@@ -91,7 +91,7 @@ export default function ShareModal({ open, onClose }: { open: boolean; onClose: 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center">
           <m.div
-            className="absolute inset-0 bg-plum/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -115,7 +115,7 @@ export default function ShareModal({ open, onClose }: { open: boolean; onClose: 
               <h2 id="share-title" className="font-logo text-[23px] font-semibold tracking-[-0.005em] text-plum">
                 Partager la carte
               </h2>
-              <button type="button" onClick={onClose} aria-label="Fermer" className="pressable grid size-10 place-items-center rounded-full bg-white text-plum ring-1 ring-line">
+              <button type="button" onClick={onClose} aria-label="Fermer" className="pressable grid size-10 place-items-center rounded-full bg-surface text-plum ring-1 ring-line">
                 <X size={18} strokeWidth={1.9} />
               </button>
             </div>

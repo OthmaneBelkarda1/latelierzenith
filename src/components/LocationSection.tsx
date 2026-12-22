@@ -48,7 +48,7 @@ function Location() {
   return (
     <section id="adresse" aria-labelledby="adresse-title" className="pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+2rem))] lg:pb-20">
       <div className="container-x">
-        <Reveal className="relative mx-auto max-w-xl overflow-hidden rounded-3xl bg-[linear-gradient(180deg,var(--color-blush),#fff_70%)] p-6 text-center ring-1 ring-line sm:p-8">
+        <Reveal className="relative mx-auto max-w-xl overflow-hidden rounded-3xl bg-[linear-gradient(180deg,var(--color-blush),var(--color-surface)_70%)] p-6 text-center ring-1 ring-line sm:p-8">
           <span aria-hidden className="star-pattern absolute inset-x-0 top-0 h-28 opacity-[0.06] [mask-image:linear-gradient(black,transparent)]" />
           {office && (
             <img
@@ -79,7 +79,7 @@ function Location() {
               href={directionsLink(business)}
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] px-5 font-display text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(123,85,57,0.7)] hover:brightness-110"
+              className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] px-5 font-display text-[14.5px] font-semibold text-on-primary shadow-[0_12px_28px_-14px_rgba(154,135,51,0.7)] hover:brightness-110"
             >
               <Navigation size={16} strokeWidth={2} />
               Itinéraire
@@ -89,7 +89,7 @@ function Location() {
                 type="button"
                 onClick={copy}
                 aria-label="Copier l’adresse"
-                className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-4 text-[14px] font-medium text-plum ring-1 ring-line hover:ring-rose"
+                className="pressable flex h-12 items-center justify-center gap-2 rounded-2xl bg-cream px-4 text-[14px] font-medium text-plum ring-1 ring-line hover:ring-rose"
               >
                 <Copy size={16} strokeWidth={1.8} className="text-berry" />
                 Copier
@@ -103,7 +103,7 @@ function Location() {
                 <a
                   href={c.href}
                   {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="pressable inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-medium text-plum ring-1 ring-line hover:text-berry hover:ring-rose"
+                  className="pressable inline-flex h-9 items-center gap-1.5 rounded-full bg-cream px-3.5 text-[13px] font-medium text-plum ring-1 ring-line hover:text-berry hover:ring-rose"
                 >
                   {c.icon}
                   {c.label}

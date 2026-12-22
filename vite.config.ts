@@ -48,6 +48,8 @@ function htmlConfigPlugin(): Plugin {
         .replace(/%SEO_TITLE%/g, esc(business.seo.title))
         .replace(/%SEO_DESCRIPTION%/g, esc(business.seo.description))
         .replace(/%THEME_SOFT%/g, business.theme.soft)
+        .replace(/%THEME_INK%/g, business.theme.ink)
+        .replace(/%COLOR_SCHEME%/g, business.theme.scheme ?? 'light')
         .replace(/%COMPANY%/g, esc(business.company.name))
     },
   }

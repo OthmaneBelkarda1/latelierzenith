@@ -5,7 +5,7 @@ import { useId } from 'react'
  * fine horizon line, inside a seal ring, drawn on a 64×64 grid. The geometry is
  * exported so the PDF card (canvas) draws the very same mark.
  *
- * tone="color" → caramel → camel, for light backgrounds.
+ * tone="color" → gold, for the card's black background.
  * tone="light" → white → pale sand, for dark backgrounds.
  */
 
@@ -28,7 +28,7 @@ export const MARK_FILLS: string[] = [
 ]
 
 export const MARK_COLORS = {
-  color: { from: '#53382A', to: '#B38A63' },
+  color: { from: '#9A8733', to: '#D4C27A' },
   light: { from: '#FFFFFF', to: '#EBD9C6' },
 }
 

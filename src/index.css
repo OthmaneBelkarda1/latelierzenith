@@ -10,15 +10,18 @@
  * (see applyTheme in main.tsx), so every utility below follows the client palette.
  */
 @theme {
-  --color-cream: #fbf8f4;
-  --color-blush: #f2ebe2;
-  --color-berry: #7b5539;
-  --color-berry-dark: #53382a;
-  --color-rose: #d9b99b;
-  --color-plum: #231c18;
-  --color-muted: #75675d;
-  --color-line: #e9dfd3;
-  --color-gold: #c4a06a;
+  --color-cream: #08080a;
+  --color-blush: #17150f;
+  --color-berry: #b8a24a;
+  --color-berry-dark: #9a8733;
+  --color-rose: #d4c27a;
+  --color-plum: #f2ecda;
+  --color-muted: #a49c86;
+  --color-line: #2b2717;
+  --color-gold: #9a8733;
+  /* Card / button surfaces, and text on primary (gold) buttons. */
+  --color-surface: #111010;
+  --color-on-primary: #0a0a0a;
 
   --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-logo: 'Cormorant Garamond', 'Times New Roman', ui-serif, Georgia, serif;
@@ -72,7 +75,7 @@
 
   /* Faint Moroccan eight-point star pattern. */
   .star-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%237B5539' stroke-width='1'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%239A8733' stroke-width='1'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 56px 56px;
   }
 

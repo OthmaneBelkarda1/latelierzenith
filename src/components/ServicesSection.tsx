@@ -34,17 +34,17 @@ function FeaturedCard({ item }: { item: ServiceItem }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${item.title} — ${label}`}
-        className="pressable relative flex h-full flex-col overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--color-berry),var(--color-berry-dark))] p-5 text-white shadow-[0_18px_40px_-20px_rgba(83,56,42,0.7)] lg:p-7"
+        className="pressable relative flex h-full flex-col overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--color-berry),var(--color-berry-dark))] p-5 text-on-primary shadow-[0_18px_40px_-20px_rgba(0,0,0,0.7)] lg:p-7"
       >
-        <span aria-hidden className="star-pattern absolute inset-0 opacity-[0.08] [filter:brightness(0)_invert(1)]" />
+        <span aria-hidden className="star-pattern absolute inset-0 opacity-[0.06] [filter:brightness(0)]" />
         <span className="relative flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-on-primary/10 ring-1 ring-on-primary/20">
             <Icon size={20} strokeWidth={1.7} />
           </span>
           <span className="font-logo text-[23px] leading-tight font-semibold">{item.title}</span>
         </span>
-        <span className="relative mt-3 block text-[14px] leading-relaxed text-white/85">{item.description}</span>
-        <span className="relative mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-berry lg:mt-auto">
+        <span className="relative mt-3 block text-[14px] leading-relaxed text-on-primary/80">{item.description}</span>
+        <span className="relative mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-on-primary px-4 py-2 text-[13px] font-semibold text-berry lg:mt-auto">
           {linkOf(item).action === 'WhatsApp' ? <WhatsAppIcon size={15} /> : <ArrowUpRight size={15} strokeWidth={2.2} />}
           {label}
         </span>
@@ -63,7 +63,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${item.title} — ${label}`}
-        className="pressable group flex h-full flex-col rounded-3xl bg-white p-4 ring-1 ring-line hover:shadow-[0_18px_40px_-22px_rgba(83,56,42,0.45)] hover:ring-rose lg:p-5"
+        className="pressable group flex h-full flex-col rounded-3xl bg-surface p-4 ring-1 ring-line hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,0.45)] hover:ring-rose lg:p-5"
       >
         <span className="grid size-10 place-items-center rounded-xl bg-blush text-berry">
           <Icon size={19} strokeWidth={1.7} />
@@ -108,7 +108,7 @@ export default function ServicesSection() {
 
         {cta && (
           <Reveal delay={0.05}>
-            <div className="mt-2.5 flex flex-col items-center gap-3 rounded-3xl bg-white p-5 text-center ring-1 ring-line sm:flex-row sm:justify-between sm:text-left lg:mt-4 lg:p-6">
+            <div className="mt-2.5 flex flex-col items-center gap-3 rounded-3xl bg-surface p-5 text-center ring-1 ring-line sm:flex-row sm:justify-between sm:text-left lg:mt-4 lg:p-6">
               <div>
                 <p className="font-logo text-[21px] leading-tight font-semibold text-plum">{cta.title}</p>
                 <p className="mt-0.5 text-[13.5px] text-muted">{cta.text}</p>
