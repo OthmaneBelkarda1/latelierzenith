@@ -28,14 +28,15 @@ export const directionsLink = (config: BusinessConfig) =>
   )}`
 
 /**
- * Link of a "write to us" action: a WhatsApp chat (with an optional prefilled
+ * Link of a "write to us" action: the WhatsApp link when set, else a WhatsApp chat (with an optional prefilled
  * message) when a number is configured, else the order link (e.g. Instagram DM),
  * else the first social profile.
  */
 export const messageLink = (config: BusinessConfig, message?: string) =>
-  config.contact.whatsapp
+  config.contact.whatsappUrl ??
+  (config.contact.whatsapp
     ? whatsappLink(config.contact.whatsapp, message)
-    : (config.contact.orderUrl ?? config.social[0]?.url ?? '')
+    : (config.contact.orderUrl ?? config.social[0]?.url ?? ''))
 
 /** Name of the app a link opens, shown on service cards ("Instagram", "WhatsApp"…). */
 export const linkPlatform = (url: string) => {

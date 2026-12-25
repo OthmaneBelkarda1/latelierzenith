@@ -24,7 +24,9 @@ export const quickActions = (): Action[] => {
   const actions: Action[] = []
   if (contact.phone)
     actions.push({ label: 'Appeler', href: telLink(contact.phone), icon: <Phone size={17} strokeWidth={1.9} />, ariaLabel: `Appeler le ${contact.phoneDisplay ?? contact.phone}` })
-  if (contact.whatsapp)
+  if (contact.whatsappUrl)
+    actions.push({ label: 'WhatsApp', href: contact.whatsappUrl, icon: <WhatsAppIcon size={19} />, external: true, ariaLabel: 'Voir la chaîne WhatsApp', brand: BRAND_COLORS.whatsapp })
+  else if (contact.whatsapp)
     actions.push({ label: 'WhatsApp', href: whatsappLink(contact.whatsapp), icon: <WhatsAppIcon size={19} />, external: true, ariaLabel: 'Écrire sur WhatsApp', brand: BRAND_COLORS.whatsapp })
   else if (contact.orderUrl)
     actions.push({ label: contact.orderLabel ?? 'Écrire', href: contact.orderUrl, icon: <ShoppingBag size={17} strokeWidth={1.9} />, external: true, ariaLabel: `${contact.orderLabel ?? 'Écrire'} par message` })

@@ -45,9 +45,9 @@ scripts/render-assets.mjs      régénère l'image de partage et l'icône
 
 Sources : profil Instagram [@latelierzenith](https://www.instagram.com/latelierzenith/), page Facebook « Latelier Zénith », [chaîne WhatsApp « Zenith »](https://whatsapp.com/channel/0029Vb7ugol4o7qNw38yXB0a) et le [lien Google Maps](https://maps.app.goo.gl/cmgG6N9SVzJrxqX7A). Tout est dans `src/config/business.ts`.
 
-- **Téléphone** : +212 6 51 15 57 50, communiqué par le client. **WhatsApp** : même numéro (à confirmer avec la cliente).
+- **Téléphone** : +212 6 51 15 57 50, communiqué par le client. **WhatsApp** : les boutons ouvrent la chaîne « Zenith » (champ `contact.whatsappUrl`).
 - **Commande en DM** : la bio Instagram dit « DM pour commander ». La carte « Commander en DM » ouvre directement la conversation Instagram (`https://ig.me/m/latelierzenith`, champ `contact.orderUrl`).
-- **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
+- **Chaîne WhatsApp** : c’est une chaîne de diffusion, pas un numéro de discussion. Elle sert aux boutons WhatsApp, au bouton « Rejoindre la chaîne » (nouveautés) et aux liens sociaux.
 - **Adresse** : Témara centre-ville, confirmé par le client. Rue non communiquée ; l’itinéraire utilise le lien Google Maps fourni.
 - **Logo** : logo officiel, détouré depuis la photo de l’enseigne (`source-photos/logo-photo.png`, non publié) et recoloré dans l’or de la version noir & or fournie par le client (`source-photos/logo-noir-or.png`). Fichiers : `public/brand/logo.webp` (page) et `logo.png` (carte PDF, image de partage). Le favicon reprend le « Z » étoilé du logo. Pour un rendu encore plus net, demander le fichier original (PDF, AI, SVG ou PNG haute définition) et remplacer ces fichiers.
 - **Photo de la boutique** : façade envoyée par le client (`source-photos/boutique-facade.jpg`, non publiée), affichée dans la section adresse depuis `public/images/boutique.webp` (champ `office`).

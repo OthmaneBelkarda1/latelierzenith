@@ -59,8 +59,8 @@ export default function StickyContact() {
 
   const { contact } = business
   const href = messageLink(business)
-  const platform = contact.whatsapp ? 'WhatsApp' : linkPlatform(href)
-  const label = contact.whatsapp ? 'Contacter' : (contact.orderLabel ?? 'Écrire')
+  const platform = linkPlatform(href)
+  const label = contact.whatsappUrl ? 'Rejoindre' : contact.whatsapp ? 'Contacter' : (contact.orderLabel ?? 'Écrire')
   const icon =
     platform === 'WhatsApp' ? <WhatsAppIcon size={19} /> : platform === 'Instagram' ? <SocialIcon name="instagram" size={18} /> : <MessageCircle size={18} strokeWidth={1.9} />
   if (!href) return null

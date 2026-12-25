@@ -96,6 +96,8 @@ export interface ContactConfig {
    * ⚠️ Must be confirmed with the client before going to production.
    */
   whatsapp?: string
+  /** Optional WhatsApp link (e.g. a channel) opened by the WhatsApp buttons instead of a chat with `whatsapp`. */
+  whatsappUrl?: string
   /**
    * Main "write to us / order" link when the shop takes orders by direct message
    * (e.g. https://ig.me/m/<handle> for an Instagram DM). Used by the floating

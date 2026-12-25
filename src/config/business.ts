@@ -46,8 +46,8 @@ export const business: BusinessConfig = {
   contact: {
     phone: '+212651155750',
     phoneDisplay: '+212 6 51 15 57 50',
-    // WhatsApp : même numéro (à confirmer avec la cliente).
-    whatsapp: '212651155750',
+    // Les boutons WhatsApp ouvrent la chaîne « Zenith » (choix du client).
+    whatsappUrl: WHATSAPP_CHANNEL,
     // Commandes aussi en DM Instagram (« DM pour commander »).
     orderUrl: INSTAGRAM_DM,
     orderLabel: 'Commander',
